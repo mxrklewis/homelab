@@ -3,7 +3,6 @@
 *.tfstate
 *.tfstate.*
 *.tfstate.backup
-.terraform.lock.hcl
 
 
 # Variables (CRITICAL)
@@ -32,6 +31,10 @@ terraform.rc
 crash.log
 crash.*.log
 
+
+# LocalStack
+localstack*/
+localstack*
 
 # Companion tools
 .terragrunt-cache/
@@ -63,3 +66,7 @@ trivy-results.*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+
+# Personal files
+local/
