@@ -8,7 +8,11 @@ variable "subnets" {
   # structure
   default = {
     subnet = {
-      cidr = ""
+      ip_range = ""
       az = ""
     }}
+}
+
+variable "internet_ip_range" {
+  default = "0.0.0.0/0"
 }
