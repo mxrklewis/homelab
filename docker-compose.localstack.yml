@@ -1,0 +1,42 @@
+# =================================================================
+#  LOCALSTACK (Community Edition)
+# =================================================================
+services:
+  localstack:
+    image: localstack/localstack:latest
+
+    container_name: localstack
+
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN}
+
+      - DEBUG=1
+      - PERSISTENCE=1   # keep state on restart
+
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    
+
+    ports:
+      - "4566:4566"   # main API gateway
+      - "4510-4559:4510-4559"  
+
+    volumes:
+      - "./localstack:/var/lib/localstack"    # persisted state lives here
+      - /var/run/docker.sock:/var/run/docker.sock
+    
+    networks:
+      - personal-network
+
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    
+
+
+networks:
+  personal-network:
+    name: localstack-network 

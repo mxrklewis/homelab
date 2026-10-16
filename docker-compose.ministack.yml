@@ -1,0 +1,30 @@
+# ===================================================================
+#  MiniStack [A free alternative for LocalStack Pro gated features]
+# ===================================================================
+services:
+  ministack:
+    image: ministackorg/ministack:latest
+
+    container_name: ministack
+    
+    ports:
+      - "4566:4566"   # main API gateway
+    
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # needed for real RDS/ECS containers
+    
+    networks:
+      - personal-network
+    
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_ministack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+
+
+networks:
+  personal-network:
+    name: ministack-network 
