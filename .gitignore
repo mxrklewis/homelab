@@ -49,7 +49,7 @@ trivy-results.*
 # Environment files (CRITICAL)
 .env
 .env.local
-.env.*
+.env.
 .direnv/
 
 
