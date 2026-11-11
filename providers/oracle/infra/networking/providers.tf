@@ -9,7 +9,7 @@ terraform {
       source  = "oracle/oci"
       version = ">= 8.14.0"
     }
-    
+
     cloudflare = {
       source  = "cloudflare/cloudflare"
       version = "~> 5.0"

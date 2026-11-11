@@ -72,9 +72,9 @@ variable "instance_ram" {
 
 variable "cloudflare_account_id" { type = string }
 
-variable "cloudflare_tunnel_name" { 
-  type        = string
-  default     = "main-cloudflare-tunnel"
+variable "cloudflare_tunnel_name" {
+  type    = string
+  default = "main-cloudflare-tunnel"
 }
 
 variable "cloudflare_api_token" {

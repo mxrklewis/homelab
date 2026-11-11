@@ -1,11 +1,11 @@
 
-variable "aws_region" {type = string}
+variable "aws_region" { type = string }
 
 variable "infra_account" {
-  type = map(string) 
+  type = map(string)
 
   default = {
-    "name" = "infra"   # no default email
+    "name" = "infra" # no default email
   }
 }
 

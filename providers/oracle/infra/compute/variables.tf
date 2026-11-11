@@ -1,8 +1,9 @@
 # ocid = oracle cloud id
 
-variable "project_name"   { type = string }
+variable "project_name" { type = string }
 
 
+# cloud config
 variable "compartment_ocid" { type = string }
 
 variable "tenancy_ocid" { type = string }
@@ -12,10 +13,19 @@ variable "ssh_public_key_path" { type = string }
 
 variable "public_subnet_id" { type = string }
 
-variable "cloudflare_token" { type = string }
+
+
+# cloudflare
+variable "cloudflare_account_id" { type = string }
+
+variable "cloudflare_tunnel_name" {
+  type    = string
+  default = "main-cloudflare-tunnel"
+}
 
 
 
+# compute server
 variable "instance_ocpus" {
   description = "Number of Ampere ARM64 OCPUs"
   default     = 2
