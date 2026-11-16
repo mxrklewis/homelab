@@ -6,7 +6,7 @@ terraform {
       source  = "oracle/oci"
       version = ">= 8.14.0"
     }
-    
+
     cloudflare = {
       source  = "cloudflare/cloudflare"
       version = "~> 5.0"
@@ -37,26 +37,25 @@ module "networking" {
 
   compartment_ocid = var.compartment_ocid
   tenancy_ocid     = var.tenancy_ocid
-
-  cloudflare_account_id = var.cloudflare_account_id
-  cloudflare_tunnel_name = var.cloudflare_tunnel_name
 }
 
 
 module "compute" {
   source = "./compute"
 
-  project_name     = var.project_name
+  project_name = var.project_name
 
   compartment_ocid = var.compartment_ocid
   tenancy_ocid     = var.tenancy_ocid
 
-  ssh_public_key_path  = var.ssh_public_key_path
-  cloudflare_token     = module.networking.tunnel_token  # get the output
+  ssh_public_key_path = var.ssh_public_key_path
 
-  public_subnet_id = module.networking.public_subnet_id  # get the output
+  cloudflare_account_id  = var.cloudflare_account_id
+  cloudflare_tunnel_name = var.cloudflare_tunnel_name
+
+  public_subnet_id = module.networking.public_subnet_id # get the output
 
   # optional
-  instance_ocpus         = var.instance_ocpus
-  instance_ram           = var.instance_ram
+  instance_ocpus = var.instance_ocpus
+  instance_ram   = var.instance_ram
 }

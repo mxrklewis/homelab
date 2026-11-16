@@ -1,14 +1,14 @@
-# HomeLab
+# Homelab
 
-**HomeLab** is a modular, multi-cloud Infrastructure-as-Code (IaC) foundation built with Terraform. Originally created as an AWS base layer, HomeLab has evolved into a multi-provider cloud lab designed to support development environments, infrastructure experiments, and scalable workloads across multiple cloud ecosystems.
+**Homelab** is a modular, multi-cloud Infrastructure-as-Code (IaC) foundation built with Terraform. Originally created as an AWS base layer, Homelab has evolved into a multi-provider cloud lab designed to support development environments, infrastructure experiments, and scalable workloads across multiple cloud ecosystems.
 
 ---
 
 ## Architecture Overview
 
-HomeLab separates cloud providers into isolated, modular workspaces while maintaining consistent Terraform conventions, state management practices, and security baselines across all environments.
+Homelab separates cloud providers into isolated, modular workspaces while maintaining consistent Terraform conventions, state management practices, and security baselines across all environments.
 
-| Provider | Role in HomeLab | Primary Use Cases | Status |
+| Provider | Role in Homelab | Primary Use Cases | Status |
 | :--- | :--- | :--- | :--- |
 | **AWS** | Core & Production Base | Production-grade workloads, managed services, core networking | Active |
 | **OCI** | Dev & Lab Base | Always-on development environments, sandbox testing, low-cost compute | Active |
@@ -19,7 +19,7 @@ HomeLab separates cloud providers into isolated, modular workspaces while mainta
 ## Repository Structure
 
 ```text
-HomeLab/ 
+Homelab/ 
 ├── providers/                 
 │   ├── aws/
 │   │   ├── docs/
@@ -58,8 +58,8 @@ Before deploying infrastructure, ensure you have the following installed and con
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/HomeLab.git
-cd HomeLab
+git clone [https://github.com/](https://github.com/)<your-username>/Homelab.git
+cd Homelab
 ```
 
 ### 2. Deploy to OCI (Dev Base)

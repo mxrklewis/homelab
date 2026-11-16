@@ -5,7 +5,7 @@ data "oci_core_images" "ubuntu_arm" {
   compartment_id           = var.compartment_ocid
   operating_system         = "Canonical Ubuntu"
   operating_system_version = "24.04"
-  shape                    = "VM.Standard.E2.1.Micro"
+  shape                    = "VM.Standard.E3.Flex"
   sort_by                  = "TIMECREATED"
   sort_order               = "DESC"
 }
@@ -21,15 +21,15 @@ module "compute-instance" {
   compartment_ocid      = var.compartment_ocid
   instance_display_name = "${var.project_name}-server"
   instance_count        = 1
-  ad_number             = 3  # availability domain (AZs)
+  ad_number             = 3 # availability domain (AZs)
 
   source_ocid  = data.oci_core_images.ubuntu_arm.images[0].id
   subnet_ocids = [var.public_subnet_id]
 
-  public_ip    = "EPHEMERAL"
+  public_ip = "EPHEMERAL"
 
 
-  shape = "VM.Standard.E2.1.Micro"
+  shape = "VM.Standard.E3.Flex"
 
   instance_flex_ocpus         = var.instance_ocpus
   instance_flex_memory_in_gbs = var.instance_ram
@@ -39,6 +39,6 @@ module "compute-instance" {
 
   # runs our installation script on first run
   user_data = base64encode(templatefile("${path.module}/cloud-init.yaml", {
-    cf_token = var.cloudflare_token
+    cf_token = data.cloudflare_zero_trust_tunnel_cloudflared_token.this.token
   }))
 }
